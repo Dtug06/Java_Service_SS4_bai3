@@ -1,0 +1,37 @@
+So sánh @PathVariable và @RequestParam
+
+Tiêu chí	    @PathVariable	                    @RequestParam
+Vị trí trên     URL	Nằm trong path URL	            Nằm sau dấu ?
+Mục đích	    Định danh tài nguyên cụ thể	        Lọc, tìm kiếm, phân trang
+Ví dụ	        /movies/M001	                    /movies?genre=Sci-Fi
+
+
+
+
+Tình huống A — Xem chi tiết phim
+GET /api/v1/movies/M001
+Dùng: @PathVariable
+Vì M001 là định danh của một tài nguyên cụ thể (movie).
+Ví dụ: @GetMapping("/{movieId}")
+
+
+Tình huống B — Lọc theo thể loại
+GET /api/v1/movies?genre=Sci-Fi
+Dùng: @RequestParam
+Vì genre chỉ là điều kiện lọc dữ liệu, không phải định danh tài nguyên.
+Ví dụ: @GetMapping
+
+
+Vì sao không thể hoán đổi?
+Nếu dùng: /movies/Sci-Fi
+-> thì server sẽ hiểu Sci-Fi là movieId, không phải thể loại.
+Ngược lại: /movies?id=M001
+-> vẫn chạy được nhưng không RESTful bằng /movies/M001.
+
+
+Thiết kế nào chuẩn RESTful hơn?
+RESTful chuẩn:Định danh tài nguyên → dùng path
+/movies/M001
+Lọc/tìm kiếm → dùng query parameter
+/movies?genre=Sci-Fi
+Điều này giúp URL rõ ràng, dễ hiểu và đúng chuẩn thiết kế REST API.
